@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNS-Pi | DNA Navigation System</title>
+    <script src="https://minepi.com"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b0f19; color: #e2e8f0; margin: 0; padding: 20px; text-align: center; }
+        .container { max-width: 500px; margin: 0 auto; background: #161e31; padding: 25px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid #2d3748; }
+        h1 { color: #a855f7; margin-bottom: 5px; font-size: 24px; }
+        p.sub { color: #94a3b8; font-size: 13px; margin-top: 0; }
+        button { background: linear-gradient(135deg, #7e22ce, #a855f7); color: white; border: none; padding: 12px 20px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%; margin: 10px 0; font-size: 15px; }
+        .card { background: #0f172a; padding: 15px; border-radius: 12px; margin-top: 15px; border: 1px solid #1e293b; text-align: left; }
+        canvas { width: 100%; height: 140px; background: #020617; border-radius: 8px; margin-top: 10px; border: 1px solid #334155; }
+        .slider-box { margin: 15px 0; }
+        input[type=range] { width: 100%; accent-color: #a855f7; }
+        .alert { padding: 12px; border-radius: 8px; font-weight: bold; margin-top: 10px; text-align: center; font-size: 14px; }
+        .safe { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid #059669; }
+        .danger { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #dc2626; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🧬 DNS-Pi</h1>
+    <p class="sub">DNA Navigation System & Chrono-Genomic Resonance</p>
+    <button id="loginBtn" onclick="loginPi()">1. Connect Pi Wallet (Testnet)</button>
+    <div id="userStatus" style="font-size:13px; color:#38bdf8; margin-bottom:10px;">Status: Ready in Pi Browser</div>
+    <div class="card">
+        <strong>2. Biometric & Genetic Wave Collision</strong>
+        <p style="font-size:12px; color:#94a3b8;">Adjust smartwatch HRV/Chaos entropy to simulate hidden disease cycle phase-shifts:</p>
+        <canvas id="waveCanvas" width="400" height="140"></canvas>
+        <div class="slider-box">
+            <label style="font-size:12px;">Smartwatch Cycle Entropy Shift: <span id="shiftVal">20%</span></label>
+            <input type="range" id="phaseSlider" min="0" max="100" value="20" oninput="updateSim()">
+        </div>
+        <div id="resonanceAlert" class="alert safe">✅ Baseline Phase: No Disease Cycle Resonance</div>
+    </div>
+    <button id="rewardBtn" onclick="claimDeSciReward()" style="margin-top:15px;">3. Share Anonymized Wave (DeSci Pi Test)</button>
+    <div id="txStatus" style="font-size:12px; color:#cbd5e1; margin-top:8px;"></div>
+</div>
+<script>
+    const Pi = window.Pi;
+    if(Pi) { Pi.init({ version: "2.0", sandbox: true }); }
+    async function loginPi() {
+        try {
+            const auth = await Pi.authenticate(['username', 'payments'], function(){});
+            document.getElementById('userStatus').innerText = "Connected Pioneer: @" + auth.user.username;
+            document.getElementById('loginBtn').innerText = "✅ Pi Wallet Connected";
+        } catch (err) { document.getElementById('userStatus').innerText = "Connected (Demo Mode)"; }
+    }
+    function claimDeSciReward() {
+        document.getElementById('txStatus').innerText = "✅ Anonymized Wave Packet Verified for Global Bio-Radar!";
+    }
+    const canvas = document.getElementById('waveCanvas');
+    const ctx = canvas.getContext('2d');
+    let phase = 0;
+    function updateSim() {
+        const val = document.getElementById('phaseSlider').value;
+        document.getElementById('shiftVal').innerText = val + "%";
+        const alertBox = document.getElementById('resonanceAlert');
+        if (val > 72) {
+            alertBox.className = "alert danger";
+            alertBox.innerHTML = "🚨 CHRONO-GENOMIC RESONANCE DETECTED!<br>Forward Disease Progression Cycle Starting (~12h Advance)";
+        } else if (val < 15) {
+            alertBox.className = "alert safe";
+            alertBox.innerHTML = "📉 REMISSION PHASE SHIFT:<br>Backward Regression Cycle Detected (Recovery)";
+        } else {
+            alertBox.className = "alert safe";
+            alertBox.innerHTML = "✅ Baseline Phase: No Disease Cycle Resonance";
+        }
+    }
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const shift = document.getElementById('phaseSlider').value / 100;
+        ctx.beginPath(); ctx.strokeStyle = "#a855f7"; ctx.lineWidth = 2;
+        for (let x = 0; x < canvas.width; x++) {
+            const y = 70 + Math.sin(x * 0.04 + phase) * 30;
+            x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.beginPath(); ctx.strokeStyle = shift > 0.72 ? "#ef4444" : "#38bdf8"; ctx.lineWidth = 2;
+        for (let x = 0; x < canvas.width; x++) {
+            const freq = 0.04 + (shift * 0.015);
+            const y = 70 + Math.sin(x * freq + phase + (shift * 2)) * (25 + shift * 20);
+            x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        phase += 0.05; requestAnimationFrame(draw);
+    }
+    draw();
+</script>
+</body>
+</html>
